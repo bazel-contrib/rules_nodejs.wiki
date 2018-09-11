@@ -1,0 +1,9 @@
+# Migrating to rules_nodejs 0.13
+
+We are making a breaking change for version 0.13, related to loading npm dependencies.
+
+`nodejs_binary` and other rules that depend on it typically accept a `node_modules` attribute. This attribute was optional and defaulted to `@//:node_modules`, which means "find the `node_modules` target in the root of the workspace where the build is happening."
+
+However, we now are moving to a model where npm dependencies can be expressed as `deps` (or `data`) of rules. That means that a `nodejs_binary` that requests specific npm modules as dependencies wants to get no additional modules through the `node_modules` attribute.
+
+To make this possible, `node_modules` will now default to an empty filegroup. To unbreak your code, you can typically just set `node_modules = "@//:node_modules"` - that is, inline the previous default into an explicit attribute.
