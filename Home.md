@@ -8,7 +8,7 @@ However, we now are moving to a model where npm dependencies can be expressed as
 
 To make this possible, `node_modules` will now default to an empty filegroup. To unbreak your code, you can typically just set `node_modules = "@//:node_modules"` - that is, inline the previous default into an explicit attribute.
 
-This also applies to `rollup_bundle` which has a `node_modules` attribute that now defaults to an empty filegroup.
+As of 0.13.2, this also applies to `rollup_bundle` which has a `node_modules` attribute that now defaults to an empty filegroup.
 
 ## jasmine_node_test now executes only *spec.js and *test.js files
 
