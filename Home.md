@@ -7,3 +7,9 @@ We are making a breaking change for version 0.13, related to loading npm depende
 However, we now are moving to a model where npm dependencies can be expressed as `deps` (or `data`) of rules. That means that a `nodejs_binary` that requests specific npm modules as dependencies wants to get no additional modules through the `node_modules` attribute.
 
 To make this possible, `node_modules` will now default to an empty filegroup. To unbreak your code, you can typically just set `node_modules = "@//:node_modules"` - that is, inline the previous default into an explicit attribute.
+
+## jasmine_node_test now executes only *spec.js and *test.js files
+
+We used to take all transitive JS files and hand them to Jasmine as specs.
+This causes a problem when some files have global side-effects (e.g. calling `process.exit`)
+We now filter only files ending with `spec.js` or `test.js` and ask Jasmine to execute those.
