@@ -12,7 +12,7 @@ As of 0.13.2, this also applies to `rollup_bundle` which has a `node_modules` at
 
 ### Bazel version 0.17.1
 
-Bazel version 0.17.1 is required as of version 0.13.0 in order to support fined grained npm dependency labels. Bazel 0.17.1 adds support for `@` in label names which is required for labels such as `@npm://@types/jasmine`.
+Bazel version 0.17.1 is required as of version 0.13.0 in order to support fined grained npm dependency labels. Bazel 0.17.1 adds support for `@` in label names which is required for labels such as `@npm//:@types/jasmine`.
 
 ### jasmine_node_test now executes only *spec.js and *test.js files
 
