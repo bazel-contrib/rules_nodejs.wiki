@@ -1,4 +1,4 @@
-# Migrating to rules_nodejs 0.30.0
+# Migrating to rules_nodejs 0.30
 
 In prior releases, Bazel installed a copy of the `node_modules` tree in its private external directory. This meant that you typically had to install dependencies twice, and if you wanted to do some println debugging in the `node_modules` directory, you had to know where this other copy is installed.
 
