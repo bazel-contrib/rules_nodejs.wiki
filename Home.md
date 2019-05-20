@@ -1,3 +1,30 @@
+# Migrating to rules_nodejs 0.30.0
+
+In prior releases, Bazel installed a copy of the `node_modules` tree in its private external directory. This meant that you typically had to install dependencies twice, and if you wanted to do some println debugging in the `node_modules` directory, you had to know where this other copy is installed.
+
+As of Bazel 0.26, there is a new feature called "managed directories" which allows Bazel to reference the same `node_modules` directory that your package manager creates and that the editor uses to resolve tools like TypeScript. This feature is now enabled by default.
+
+> You must update your Bazel dependency to 0.26 or greater before updating rules_nodejs to 0.30
+
+To use managed directories, make these changes to your app:
+
+* update `WORKSPACE` to rules_nodejs 0.30.0 release after #704 lands
+* add `build --experimental_allow_incremental_repository_updates` to `.bazelrc`
+* make sure you don’t have multiple `yarn_install`/`npm_install` rules referencing the same package.json
+* add to `WORKSPACE` the `managed_directories` of all your `yarn_install`/`npm_install` rules
+  * this typically looks like 
+    ```python
+    workspace(
+      name = "my_wksp",
+      managed_directories = {"@npm": ["node_modules"]}
+    )
+    ```
+* add the same `node_modules` directories as lines in `.bazelignore` - these contain BUILD files that only work when Bazel references them externally
+
+## Opting out
+
+If the managed_directories feature breaks you, please file an issue on this repo to let us know. Then you can proceed to 0.30 release without the feature by adding `symlink_node_modules = False` to any affected `npm_install`/`yarn_install` rules.
+
 # Migrating to rules_nodejs 0.13
 
 We are making a breaking change for version 0.13, related to loading npm dependencies.
