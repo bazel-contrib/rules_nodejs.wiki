@@ -10,6 +10,7 @@ As of Bazel 0.26, there is a new feature called "managed directories" which allo
 
 To use managed directories, make these changes to your app:
 
+* if you are using the `@bazel/bazel` npm package, update it to `"@bazel/bazel": "0.26.0-rc13"` or newer
 * update `WORKSPACE` to rules_nodejs 0.30.0 release
 * if you are using the `@bazel/typescript` npm package this needs to be updated to 0.30.0 as well
 * add `build --experimental_allow_incremental_repository_updates` to `.bazelrc`
