@@ -4,7 +4,7 @@ In prior releases, Bazel installed a copy of the `node_modules` tree in its priv
 
 As of Bazel 0.26, there is a new feature called "managed directories" which allows Bazel to reference the same `node_modules` directory that your package manager creates and that the editor uses to resolve tools like TypeScript. This feature is now enabled by default.
 
-> You must update your Bazel dependency to 0.26 or greater before updating rules_nodejs to 0.30.
+> You must update your Bazel dependency and/or your locally installed Bazel to 0.26 or greater before updating rules_nodejs to 0.30.
 >
 > Bazel 0.26 is currently in RC and schedule to be release in May. The latest version at the time of writing is 0.26.0-rc13. You can get this version by adding `"@bazel/bazel": "0.26.0-rc13"` to your package.json and use `./node_modules/.bin/bazel` or `yarn bazel`.
 
