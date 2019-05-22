@@ -22,6 +22,27 @@ To use managed directories, make these changes to your app:
     ```
 * add the same `node_modules` directories as lines in `.bazelignore` - these contain BUILD files that only work when Bazel references them externally
 
+## `/node_modules/.bin/BUILD` file no longer generated
+
+Due to an issue on Windows with managed directories and the `node_modules/.bin` folder, no BUILD file is generated under `node_mdoules/.bin`. If you were relying on targets in this BUILD file prior to 0.30 this will be an additional breaking change for you. You can still reference files in `.bin` with labels such as `@npm//:node_modules/.bin/foobar` or if you require a filegroup group with a multiple files in the `.bin` folder you can use `manual_build_file_contents` of your `yarn_install` or `npm_install` rule to add the appropriate filegroup to the root `@npm` build file .
+
+For example,
+
+```
+yarn_install(
+  name = "npm",
+  package_json = "//:package.json",
+  yarn_lock = "//:yarn.lock",
+  manual_build_file_contents = """
+filegroup(
+  name = "bin_files",
+  srcs = glob(["node_modules/.bin/*"]),
+)"""
+)
+```
+
+would create target `@npm//:bin_files` which would contain all files in the `node_modules/.bin` folder.
+
 ## Opting out
 
 If the managed_directories feature breaks you, please file an issue on this repo to let us know. Then you can proceed to 0.30 release without the feature by adding `symlink_node_modules = False` to any affected `npm_install`/`yarn_install` rules.
