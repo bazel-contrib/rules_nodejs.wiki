@@ -23,6 +23,8 @@ To use managed directories, make these changes to your app:
     ```
 * add the same `node_modules` directories as lines in `.bazelignore` - these contain BUILD files that only work when Bazel references them externally
 
+You can turn managed directories off for individual `yarn_install` or `npm_install` rules with the `symlink_node_modules = False` attribute. If you you have multiple `yarn_install` and/or `npm_install` rules, any that have `symlink_node_modules = False` do not need to have their node_modules folders be added to `managed_directories` in your WORKSPACE or in `.bazelignore`.
+
 ## Opting out
 
 If the managed_directories feature breaks you, please file an issue on this repo to let us know. Then you can proceed to 0.30 release without the feature by adding `symlink_node_modules = False` to any affected `npm_install`/`yarn_install` rules.
