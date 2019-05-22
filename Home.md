@@ -22,6 +22,10 @@ To use managed directories, make these changes to your app:
     ```
 * add the same `node_modules` directories as lines in `.bazelignore` - these contain BUILD files that only work when Bazel references them externally
 
+## Opting out
+
+If the managed_directories feature breaks you, please file an issue on this repo to let us know. Then you can proceed to 0.30 release without the feature by adding `symlink_node_modules = False` to any affected `npm_install`/`yarn_install` rules.
+
 ## /node_modules/.bin/BUILD file no longer generated
 
 Due to an issue on Windows with managed directories and the `node_modules/.bin` folder, no BUILD file is generated under `node_mdoules/.bin`. If you were relying on targets in this BUILD file prior to 0.30 this will be an additional breaking change for you. You can still reference files in `.bin` with labels such as `@npm//:node_modules/.bin/foobar` or if you require a filegroup group with a multiple files in the `.bin` folder you can use `manual_build_file_contents` of your `yarn_install` or `npm_install` rule to add the appropriate filegroup to the root `@npm` build file .
@@ -41,11 +45,7 @@ filegroup(
 )
 ```
 
-would create target `@npm//:bin_files` which would contain all files in the `node_modules/.bin` folder.
-
-## Opting out
-
-If the managed_directories feature breaks you, please file an issue on this repo to let us know. Then you can proceed to 0.30 release without the feature by adding `symlink_node_modules = False` to any affected `npm_install`/`yarn_install` rules.
+would create target `@npm//:bin_files` which would contain all files in the `node_modules/.bin` folder. If this doesn't work for you please file an issue and we'll help you find an appropriate fix.
 
 # Migrating to rules_nodejs 0.13
 
