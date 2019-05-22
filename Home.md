@@ -11,6 +11,7 @@ As of Bazel 0.26, there is a new feature called "managed directories" which allo
 To use managed directories, make these changes to your app:
 
 * update `WORKSPACE` to rules_nodejs 0.30.0 release
+* if you are using the `@bazel/typescript` npm packages this needs to be updated to 0.30.0 as well
 * add `build --experimental_allow_incremental_repository_updates` to `.bazelrc`
 * make sure you don’t have multiple `yarn_install`/`npm_install` rules referencing the same package.json
 * add to `WORKSPACE` the `managed_directories` of all your `yarn_install`/`npm_install` rules. This typically looks like:
