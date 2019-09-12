@@ -1,3 +1,32 @@
+# Migrating off //internal/rollup
+
+The `rollup_bundle` rule from the `//internal` package has a bunch of problems, and has been replaced by a new implementation. The new implementation is much simpler, does just one thing, and is meant to run nearly identically to how you would use Rollup outside of Bazel. The `//internal/rollup` package will be removed before 1.0. Some work is required to move to the new rule.
+
+High-level notes:
+- Terser minification was run in the old rule when you requested a `.min.js` output. `rollup_bundle` and `terser_minified` are now separate rules.
+- New rules use a peerDependency, so you need to install `rollup`/`terser` if you haven't already
+- We don't have a downleveling step built-in, so if you need es5 output you can use a rollup plugin to do it. Note that this means differential loading scenarios need two rollup builds, which is slow - we'll have a better way to downlevel rollup outputs before we remove the old rollup_bundle rule.
+
+Rough steps to follow:
+- Replace
+  `load("@build_bazel_rules_nodejs//:defs.bzl", "rollup_bundle")`
+  with
+  `load("@npm_bazel_rollup//:index.from_src.bzl", "rollup_bundle")`
+- If you reference a `min.js` output, also add `load("@npm_bazel_terser//:index.from_src.bzl", "terser_minified")`
+- Generally, you can get the same `.min.js` output as before just by adding `terser_minified` after the existing `rollup_bundle`:
+    ```
+    # this will output bundle.min.js, but not a predeclared label
+    terser_minified(
+        name = "bundle.min",
+        # assuming your rollup_bundle rule has name="bundle"
+        src = "bundle.js",
+    )
+    ```
+- If you used  `enable_code_splitting = False`, you can just remove it. The new rule only produces chunked output when given a `output_dir = True` attribute.
+- `additional_entry_points` are now combined with the primary entry_point in a single `entry_points` attribute
+
+Thanks to @jbedard for the design doc that motivated the changes.
+
 # Migrating to rules_nodejs 0.30
 
 These are detailed migration notes for https://github.com/bazelbuild/rules_nodejs/releases/tag/0.30.0
