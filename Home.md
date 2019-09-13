@@ -6,6 +6,7 @@ High-level notes:
 - Terser minification was run in the old rule when you requested a `.min.js` output. `rollup_bundle` and `terser_minified` are now separate rules.
 - New rules use a peerDependency, so you need to install `rollup`/`terser` if you haven't already
 - We don't have a downleveling step built-in, so if you need es5 output you can use a rollup plugin to do it. Note that this means differential loading scenarios need two rollup builds, which is slow - we'll have a better way to downlevel rollup outputs before we remove the old rollup_bundle rule.
+- It doesn't work with `ts_library` yet - we want to use a proper JS Provider to carry the JS files along, rather than our old approach of making a special case for TypeScript.
 
 Rough steps to follow:
 - Replace
@@ -22,6 +23,7 @@ Rough steps to follow:
         src = "bundle.js",
     )
     ```
+- The new terser rule cannot provide a label for `bundle.min.js` (because it doesn't know if the input is a directory until after the predeclared outputs are determined), so you can't reference that in your other targets. You'll have to use `bundle.min`. If a downstream target expects a label which produces a single file, you can disable the `sourcemap` feature in `terser_minified` so that the .js output is the only one.
 - If you used  `enable_code_splitting = False`, you can just remove it. The new rule only produces chunked output when given a `output_dir = True` attribute.
 - `additional_entry_points` are now combined with the primary entry_point in a single `entry_points` attribute
 
