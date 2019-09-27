@@ -12,8 +12,8 @@ Rough steps to follow:
 - Replace
   `load("@build_bazel_rules_nodejs//:defs.bzl", "rollup_bundle")`
   with
-  `load("@npm_bazel_rollup//:index.from_src.bzl", "rollup_bundle")`
-- If you reference a `min.js` output, also add `load("@npm_bazel_terser//:index.from_src.bzl", "terser_minified")`
+  `load("@npm_bazel_rollup//:index.bzl", "rollup_bundle")`
+- If you reference a `min.js` output, also add `load("@npm_bazel_terser//:index.bzl", "terser_minified")`
 - Generally, you can get the same `.min.js` output as before just by adding `terser_minified` after the existing `rollup_bundle`:
     ```
     # this will output bundle.min.js, but not a predeclared label
