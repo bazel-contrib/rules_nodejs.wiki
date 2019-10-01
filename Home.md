@@ -26,7 +26,7 @@ Rough steps to follow:
 - If you used  `enable_code_splitting = False`, you can just remove it. The new rule only produces chunked output when given a `output_dir = True` attribute.
 - `additional_entry_points` are now combined with the primary entry_point in a single `entry_points` attribute. You can give TypeScript files as the entry point, like `index.ts` and the rule will resolve that to the `.js` output file.
 
-Thanks to @jbedard for the design doc that motivated the changes.
+Thanks to [@jbedard](https://github.com/jbedard/) for the design doc that motivated the changes.
 
 # Migrating to rules_nodejs 0.30
 
