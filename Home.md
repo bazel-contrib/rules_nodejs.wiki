@@ -6,6 +6,7 @@ High-level notes:
 - Terser minification was run in the old rule when you requested a `.min.js` output. `rollup_bundle` and `terser_minified` are now separate rules.
 - New rules use a peerDependency, so you need to install `rollup`/`terser` if you haven't already
 - We don't have a downleveling step built-in, so if you need es5 output you can use a rollup plugin to do it. Note that this means differential loading scenarios need two rollup builds, which is slow - we'll have a better way to downlevel rollup outputs before we remove the old rollup_bundle rule.
+- Does not yet work with `ng_module` (see Limitations section below)
 
 Rough steps to follow:
 - Replace
