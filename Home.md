@@ -26,6 +26,10 @@ Rough steps to follow:
 - If you used  `enable_code_splitting = False`, you can just remove it. The new rule only produces chunked output when given a `output_dir = True` attribute.
 - `additional_entry_points` are now combined with the primary entry_point in a single `entry_points` attribute. You can give TypeScript files as the entry point, like `index.ts` and the rule will resolve that to the `.js` output file.
 
+Limitations:
+
+The new rollup_bundle is not yet compatible with the current output of ng_module. If you are building Angular applications with Bazel we recommend sticking to the legacy rollup_bundle rule for now. We're working on ng_module compatibility and it will be fixed in the near future.
+
 Thanks to [@jbedard](https://github.com/jbedard/) for the design doc that motivated the changes.
 
 # Migrating to rules_nodejs 0.30
