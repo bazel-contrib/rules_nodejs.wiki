@@ -28,7 +28,7 @@ Rough steps to follow:
 
 Limitations:
 
-The new rollup_bundle is not yet compatible with the current output of ng_module. If you are building Angular applications with Bazel we recommend sticking to the legacy rollup_bundle rule for now. We're working on ng_module compatibility and it will be fixed in the near future.
+The new `rollup_bundle` is not yet compatible with the current output of the `ng_module` from the `@angular/bazel` npm package. If you are building Angular applications with Bazel we recommend sticking to the legacy `rollup_bundle` rule for now. We're working on `ng_module` compatibility and it will be fixed in the near future.
 
 Thanks to [@jbedard](https://github.com/jbedard/) for the design doc that motivated the changes.
 
