@@ -6,7 +6,7 @@ High-level notes:
 - Terser minification was run in the old rule when you requested a `.min.js` output. `rollup_bundle` and `terser_minified` are now separate rules.
 - New rules use a peerDependency, so you need to install `rollup`/`terser` if you haven't already
 - We don't have a downleveling step built-in, so if you need es5 output you can use a rollup plugin to do it. Note that this means differential loading scenarios need two rollup builds, which is slow - we'll have a better way to downlevel rollup outputs before we remove the old rollup_bundle rule.
-- Does not yet work with `ng_module` (see Limitations section below)
+- Works with `ng_module` with a minimum @angular/bazel version of `9.0.0-next.10` however we have changed some internal APIs that @angular/bazel was using so with rules_nodejs 0.38.3 you'll also need the patch the package until `9.0.0-next.11` is released. You can use the patch from /examples/angular https://github.com/bazelbuild/rules_nodejs/blob/master/examples/angular/patches/%40angular%2Bbazel%2B9.0.0-next.10.patch which uses the patch-package tool. We're updating @angular/bazel to no longer use our internal APIs so we can avoid this situation in the future.
 
 Rough steps to follow:
 - Replace
@@ -26,10 +26,6 @@ Rough steps to follow:
 - The new terser rule cannot provide a label for `bundle.min.js` (because it doesn't know if the input is a directory until after the predeclared outputs are determined), so you can't reference that in your other targets. You'll have to use `bundle.min`. If a downstream target expects a label which produces a single file, you can disable the `sourcemap` feature in `terser_minified` so that the .js output is the only one.
 - If you used  `enable_code_splitting = False`, you can just remove it. The new rule only produces chunked output when given a `output_dir = True` attribute.
 - `additional_entry_points` are now combined with the primary entry_point in a single `entry_points` attribute. You can give TypeScript files as the entry point, like `index.ts` and the rule will resolve that to the `.js` output file.
-
-Limitations:
-
-The new `rollup_bundle` is not yet compatible with the current output of the `ng_module` from the `@angular/bazel` npm package. If you are building Angular applications with Bazel we recommend sticking to the legacy `rollup_bundle` rule for now. We're working on `ng_module` compatibility and it will be fixed in the near future.
 
 Thanks to [@jbedard](https://github.com/jbedard/) for the design doc that motivated the changes.
 
