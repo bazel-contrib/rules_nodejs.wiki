@@ -25,6 +25,36 @@ http_archive(
 )
 ```
 
+If you have trouble updating to the latest rules_docker, you can also apply a simple local patch to the version you're currently on. For example, within rules_nodejs we added one "patches" attribute to our rules_docker fetch:
+
+```python
+http_archive(
+    name = "io_bazel_rules_docker",
+    patches = ["//:rules_docker.patch"], # <-- add this to apply a patch
+    sha256 = "7d453450e1eb70e238eea6b31f4115607ec1200e91afea01c25f9804f37e39c8",
+    strip_prefix = "rules_docker-0.10.0",
+    urls = ["https://github.com/bazelbuild/rules_docker/archive/v0.10.0.tar.gz"],
+)
+```
+
+and add a file `rules_docker.patch` next to `WORKSPACE` like this:
+
+```
+diff --git nodejs/image.bzl nodejs/image.bzl
+index a01ea3e..617aa06 100644
+--- nodejs/image.bzl
++++ nodejs/image.bzl
+@@ -17,7 +17,7 @@ The signature of this rule is compatible with nodejs_binary.
+ """
+ 
+ load("@bazel_skylib//lib:dicts.bzl", "dicts")
+-load("@build_bazel_rules_nodejs//:defs.bzl", "nodejs_binary")
++load("@build_bazel_rules_nodejs//:index.bzl", "nodejs_binary")
+ load(
+     "//container:container.bzl",
+     "container_pull",
+```
+
 # Migrating off //internal/rollup
 
 The `rollup_bundle` rule from the `//internal` package has a bunch of problems, and has been replaced by a new implementation. The new implementation is much simpler, does just one thing, and is meant to run nearly identically to how you would use Rollup outside of Bazel. The `//internal/rollup` package will be removed before 1.0. Some work is required to move to the new rule.
