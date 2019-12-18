@@ -14,16 +14,7 @@ http_archive(
 )
 ```
 
-For rules_docker, the fix isn't yet in a release as of 17 December 2019 so you need to grab from a github sha:
-```python
-http_archive(
-    name = "io_bazel_rules_docker",
-    sha256 = "c9b298ec18157fc8ada915bb958dfd1c3d98ec247b5aca29efb1d222b5f9e7df",
-    # TODO: update to next release after 17 December 2019 that includes this commit
-    strip_prefix = "rules_docker-8c28cb910f1b93d0fa3289a11ec62ef1710172d5",
-    urls = ["https://github.com/bazelbuild/rules_docker/archive/8c28cb910f1b93d0fa3289a11ec62ef1710172d5.zip"],
-)
-```
+For rules_docker, the minimum release is https://github.com/bazelbuild/rules_docker/releases/tag/v0.13.0
 
 If you have trouble updating to the latest rules_docker, you can also apply a simple local patch to the version you're currently on. For example, within rules_nodejs we added one "patches" attribute to our rules_docker fetch:
 
