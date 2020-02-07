@@ -13,7 +13,7 @@ The bazel binary is pretty big (compared with JS tooling) at 40MB. But it's a na
 
 Second, by having Bazel versioned in the `package.json` file, we were not compatible with the rest of Bazel environment. For example, if you downloaded Bazel outside of the npm mirror, you wouldn't get any warning that you have the wrong version. Bazel looks for the `.bazelversion` file so we want that to work for JS developers too.
 
-Next, we had a governance issue. rules_nodejs maintainers were mirroring Bazel to npm, but we didn't always mirror all the versions (like release candidates). The release process should be hosted entirely by the tool itself so every version is available and you can rely on the release engineer doing all the steps. Since Bazelisk now releases to npm (thanks @philwo!), we get out of the mirroring business and you can use any version of Bazel.
+Next, we had a governance issue. rules_nodejs maintainers were mirroring Bazel to npm, but we didn't always mirror all the versions (like release candidates). The release process should be hosted entirely by the tool itself so every version is available and you can rely on the release engineer doing all the steps. Since Bazelisk now releases to npm (thanks @philwo !), we get out of the mirroring business and you can use any version of Bazel.
 
 Finally, bazelisk has better support as a Bazel wrapper than the npm mirror had. It knows to execute the `tools/bazel` wrapper if it exists, and can be hooked up with command-line completion.
 
