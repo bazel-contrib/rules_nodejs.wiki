@@ -1,3 +1,31 @@
+# Migrating to `@bazel/bazelisk` package
+
+To use Bazel, it obviously needs to be downloaded to your computer. It also needs to be the right version to be compatible with the code you're building.
+This is the same problem we have with Node, which you need to fetch and correctly version. The community-accepted solution for this is to use [nvm](https://github.com/nvm-sh/nvm) and a [.nvmrc](https://github.com/nvm-sh/nvm#nvmrc) file.
+
+Bazel has a nearly identical solution. The [`@bazel/bazelisk`](https://www.npmjs.com/package/@bazel/bazelisk) package is a Bazel wrapper that downloads the correct version of Bazel based on your `.bazelversion` file.
+
+Now that this is available, we plan to deprecate our old mechanism for downloading and versioning Bazel in npm-based projects, the `@bazel/bazel` package.
+
+## What's wrong with `@bazel/bazel`
+
+The bazel binary is pretty big (compared with JS tooling) at 40MB. But it's a native binary, so we actually had three optional dependencies from the `@bazel/bazel` package to platform-specific ones. This is a nice solution, except that we found that in practice, both yarn and npm have behavior (bug?) where they download the tarballs for all three packages even though it was already known that two of them are not compatible with the local platform. So you end up with 120MB download. We didn't succeed in escalating this issue with the package managers.
+
+Second, by having Bazel versioned in the `package.json` file, we were not compatible with the rest of Bazel environment. For example, if you downloaded Bazel outside of the npm mirror, you wouldn't get any warning that you have the wrong version. Bazel looks for the `.bazelversion` file so we want that to work for JS developers too.
+
+Next, we had a governance issue. rules_nodejs maintainers were mirroring Bazel to npm, but we didn't always mirror all the versions (like release candidates). The release process should be hosted entirely by the tool itself so every version is available and you can rely on the release engineer doing all the steps. Since Bazelisk now releases to npm (thanks @philwo!), we get out of the mirroring business and you can use any version of Bazel.
+
+Finally, bazelisk has better support as a Bazel wrapper than the npm mirror had. It knows to execute the `tools/bazel` wrapper if it exists, and can be hooked up with command-line completion.
+
+## How to migrate
+
+1) Remove your dependency on `@bazel/bazel` which is deprecated
+1) Add a devDependency on `@bazel/bazelisk` instead. The version doesn't matter much since it's just a wrapper. (you could even use a global install of `bazelisk` if you'd rather have the tool on your `$PATH`)
+1) Add a `.bazelversion` file in your workspace root containing the version you want to pin to. See [the bazelisk readme](https://github.com/bazelbuild/bazelisk#how-does-bazelisk-know-which-bazel-version-to-run-and-where-to-get-it-from)
+1) In your `package.json#scripts`, call `bazelisk` rather than `bazel`
+
+If you had been relying on a `bazel` command in your `$PATH`, you can still do this by aliasing it to the `bazelisk` command.
+
 # Migrating off `@build_bazel_rules_nodejs//:defs.bzl`
 For consistency, rules_nodejs always loads from a file called `index.bzl` since this matches the node ecosystem, and Bazel itself doesn't have a single standard (defs.bzl, build_defs.bzl and others are common)
 
