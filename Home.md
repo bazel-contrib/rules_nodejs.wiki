@@ -23,7 +23,7 @@ Finally, bazelisk has better support as a Bazel wrapper than the npm mirror had.
 1) Add a devDependency on `@bazel/bazelisk` instead. The version doesn't matter much since it's just a wrapper. (you could even use a global install of `bazelisk` if you'd rather have the tool on your `$PATH`)
 1) Add a `.bazelversion` file in your workspace root containing the version you want to pin to. See [the bazelisk readme](https://github.com/bazelbuild/bazelisk#how-does-bazelisk-know-which-bazel-version-to-run-and-where-to-get-it-from)
 1) In your `package.json#scripts`, call `bazelisk` rather than `bazel`
-1) `@bazel/bazel` had a transitive dependency on a workaround package, `@bazel/hide-build-files`, whose purpose was to prevent Bazel from seeing the BUILD files under external repositories. You can either
+1) `@bazel/bazel` had a transitive dependency on a workaround package, `@bazel/hide-build-files`, whose purpose was to prevent Bazel from seeing the `node_modules/**/BUILD` files under external repositories. You can either
     1) update Bazel to >= 2.1 and rules_nodejs >= 1.3.0 since the workaround is no longer needed, or
     1) add a devDependency on `@bazel/hide-build-files` to keep the workaround in place
 
