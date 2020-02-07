@@ -9,7 +9,7 @@ Now that this is available, we plan to deprecate our old mechanism for downloadi
 
 ## What's wrong with `@bazel/bazel`
 
-The bazel binary is pretty big (compared with JS tooling) at 40MB. But it's a native binary, so we actually had three optional dependencies from the `@bazel/bazel` package to platform-specific ones. This is a nice solution, except that we found that in practice, both yarn and npm have behavior (bug?) where they download the tarballs for all three packages even though it was known beforehand that two of them are not compatible with the local platform. So you end up with 120MB download. We didn't succeed in escalating this issue with the package managers.
+The bazel binary is pretty big (compared with typical JS tooling) at 40MB. But it's a native binary, so we actually had three optional dependencies from the `@bazel/bazel` package to platform-specific ones. This is a nice solution, except that we found that in practice, both yarn and npm have behavior (bug?) where they download the tarballs for all three packages even though it was known beforehand that two of them are not compatible with the local platform. So you end up with 120MB download. We didn't succeed in escalating this issue with the package managers.
 
 Second, by having Bazel versioned in the `package.json` file, we were not compatible with the rest of Bazel environment. For example, if you downloaded Bazel outside of the npm mirror, you wouldn't get any warning that you have the wrong version. Bazel itself knows to look for the `.bazelversion` file so we want that to work for JS developers too.
 
