@@ -1,3 +1,7 @@
+# Migrating to 2.0
+
+TODO: notes here
+
 # Migrating to `@bazel/bazelisk` package
 
 To use Bazel, it obviously needs to be downloaded to your computer. It also needs to be the right version to be compatible with the code you're building.
