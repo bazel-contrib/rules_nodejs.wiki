@@ -2,6 +2,22 @@
 
 TODO: notes here
 
+### Loading custom rules from npm packages
+#### Migrating load statements from @npm_bazel_* to @npm/@bazel/*
+
+[Buildozer](https://github.com/bazelbuild/buildtools/tree/master/buildozer) can be used to update the load statements in existing `BUILD[.bazel]` files. The following will migrate all load statements within the current workspace from the `@npm_bazel_` format, to `@npm//@bazel/` format
+```
+npx @bazel/buildozer 'substitute_load ^@npm_bazel_(.*?)//:index\.bzl$ @npm//@bazel/${1}:index.bzl' //...:__pkg__
+```
+
+### Built-ins
+#### Removal of `install_source_map_support`
+The install_source_map_support attribute is removed from nodejs_binary. source-map-support is vendored in at /third_party/github.com/source-map-support so it can always be installed. Simply remove any usage of that attribute. The following buildozer command will remove this off all `nodejs_binary` rules in the workspace
+
+```
+npx @bazel/buildozer 'remove install_source_map_support' //...:%nodejs_binary
+```
+
 # Migrating to `@bazel/bazelisk` package
 
 To use Bazel, it obviously needs to be downloaded to your computer. It also needs to be the right version to be compatible with the code you're building.
