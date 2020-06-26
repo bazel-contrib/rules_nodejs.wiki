@@ -1,7 +1,5 @@
 # Migrating to 2.0
 
-TODO: notes here
-
 ### Loading custom rules from npm packages
 #### Migrating load statements from @npm_bazel_* to @npm/@bazel/*
 
@@ -16,6 +14,30 @@ The install_source_map_support attribute is removed from nodejs_binary. source-m
 
 ```
 npx @bazel/buildozer 'remove install_source_map_support' //...:%nodejs_binary
+```
+
+### Angular
+
+We no longer recommend depending on the deprecated `@angular/bazel` package. The only rule needed from it was `ng_module` which you can replace with the faster equivalent `ts_library(use_angular_plugin=True)`
+
+Buildozer can be used to edit multiple `BUILD` files at once, with multiple commands. 
+Create a text with the following commands below. The first line can be changed to provide more focused list of packages to add the `ts_library` rule too, however ones that aren't then used will be removed.
+```
+new_load @npm//@bazel/typescript:index.bzl ts_library|//...:__pkg__
+set use_angular_plugin True|//...:%ng_module
+rename assets angular_assets|//...:%ng_module
+set kind ts_library|//...:%ng_module
+fix unusedLoads|//...:__pkg__
+```
+
+Optional worker support with the following, added below the previous `set ...` line
+```
+set supports_workers True|//...:%ng_module
+``` 
+
+Then run the following to execute (assuming the file is named `commands.txt`)
+```
+npx @bazel/buildozer -f commands.txt
 ```
 
 # Migrating to `@bazel/bazelisk` package
