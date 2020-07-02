@@ -18,7 +18,9 @@ npx @bazel/buildozer 'remove install_source_map_support' //...:%nodejs_binary
 
 ### Angular
 
-We no longer recommend depending on the deprecated `@angular/bazel` package. The only rule needed from it was `ng_module` which you can replace with the faster equivalent `ts_library(use_angular_plugin=True)`
+#### Ivy
+
+If you have upgraded to Angular Ivy, we no longer recommend depending on the deprecated `@angular/bazel` package. The only rule needed from it was `ng_module` which you can replace with the faster equivalent `ts_library(use_angular_plugin=True)`
 
 Buildozer can be used to edit multiple `BUILD` files at once, with multiple commands. 
 Create a text with the following commands below. The first line can be changed to provide more focused list of packages to add the `ts_library` rule too, however ones that aren't then used will be removed.
@@ -39,6 +41,13 @@ Then run the following to execute (assuming the file is named `commands.txt`)
 ```
 npx @bazel/buildozer -f commands.txt
 ```
+
+#### View Engine
+
+If you still use Angular's old compiler ("View Engine") then consult our examples/angular_view_engine directory. We consider View Engine plus Bazel to be deprecated, but are doing our best to keep it working.
+
+- you'll still need to use the `@angular/bazel` package, which requires you keep the `install_bazel_dependencies` call in your `/WORKSPACE`
+- a patch is required, see the patches/ directory under the example
 
 # Migrating to `@bazel/bazelisk` package
 
