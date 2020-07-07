@@ -1,7 +1,7 @@
 # Migrating to 2.0
 
 ### Loading custom rules from npm packages
-#### Migrating load statements from @npm_bazel_* to @npm/@bazel/*
+#### Migrating load statements from @npm_bazel_* to @npm//@bazel/*
 
 [Buildozer](https://github.com/bazelbuild/buildtools/tree/master/buildozer) can be used to update the load statements in existing `BUILD[.bazel]` files. The following will migrate all load statements within the current workspace from the `@npm_bazel_` format, to `@npm//@bazel/` format
 ```
