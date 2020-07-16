@@ -16,6 +16,27 @@ The install_source_map_support attribute is removed from nodejs_binary. source-m
 npx @bazel/buildozer 'remove install_source_map_support' //...:%nodejs_binary
 ```
 
+#### No longer link the WORKSPACE root
+
+If your `WORKSPACE` file has `workspace(name="foo")` and your code expects to `import("foo/thing")`, you need to make this explicit.
+
+(Note, `ts_library` converts relative imports to absolute, so even `import("./thing")` will become `import("foo/thing")` in the JS files in bazel-out)
+
+In your root `BUILD.bazel` file, add a `pkg_npm` between the declaration site and the use site of these JS files. For example:
+
+```python
+load("@build_bazel_rules_nodejs//:index.bzl", "pkg_npm")
+
+pkg_npm(
+    name = "foo",
+    deps = [":lib_that_declares_foo_thing"],
+)
+
+my_test(
+    data = ["foo"],
+)
+```
+
 ### Angular
 
 #### Ivy
