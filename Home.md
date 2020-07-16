@@ -28,12 +28,14 @@ In your root `BUILD.bazel` file, add a `pkg_npm` between the declaration site an
 load("@build_bazel_rules_nodejs//:index.bzl", "pkg_npm")
 
 pkg_npm(
-    name = "foo",
+    name = "foo_pkg",
+    # Makes this code importable as "foo"
+    package_name = "foo",
     deps = [":lib_that_declares_foo_thing"],
 )
 
 my_test(
-    data = ["foo"],
+    data = ["foo_pkg"],
 )
 ```
 
