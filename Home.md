@@ -18,7 +18,7 @@ npx @bazel/buildozer 'remove install_source_map_support' //...:%nodejs_binary
 
 #### No longer link the WORKSPACE root
 
-If your `WORKSPACE` file has `workspace(name="foo")` and your code expects to `import("foo/thing")`, you need to make this explicit.
+If your `WORKSPACE` file has `workspace(name="foo")` and your code expects to `import("foo/thing")`, you need to make this explicit. Alternately you can keep the old behavior with this flag: https://github.com/bazelbuild/rules_nodejs/pull/2175
 
 (Note, `ts_library` converts relative imports to absolute, so even `import("./thing")` will become `import("foo/thing")` in the JS files in bazel-out)
 
