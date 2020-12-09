@@ -34,6 +34,16 @@ npx @bazel/buildozer 'fix unusedLoads' //...:__pkg__
 ### Introducing `@bazel/concatjs`
 3.0 introduces a new NPM package, `@bazel/concatjs`. This is now the home for all `concatjs` based rules, such as `karma_web_test` and `ts_devserver`. This package closely mirrors the internal toolchain used in Google. Users may decide to use this toolchain, but there are tradeoffs in complexity (for example, `ts_devserver` requires all sources as named AMD bundles), it's often recommended to use alternatives to this package where possible.
 
+### Removal of `install_bazel_dependencies` ([#1877](https://github.com/bazelbuild/rules_nodejs/issues/1877))
+In a previous release, `install_bazel_dependencies` was deprecated but still needed in some situations (eg when loading from `@angular/bazel`). As `@angular/bazel` is now deprecated, this is no longer required, and has now been removed.
+
+Remove the following from `WORKSPACE` if it is still present:
+```
+load("@npm//:install_bazel_dependencies.bzl", "install_bazel_dependencies")
+
+install_bazel_dependencies(suppress_warning = True)
+```
+
 # Migrating to 2.0
 
 ### Loading custom rules from npm packages
