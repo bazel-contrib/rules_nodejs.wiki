@@ -76,6 +76,9 @@ pkg_npm(
 ### Rollup `config_file` no longer substitutes `bazel_stamp_file` ([#2312](https://github.com/bazelbuild/rules_nodejs/pull/2312))
 The `config_file` used for `rollup_bundle` no longer substitutes `bazel_stamp_file`, only `bazel_version_file` and `bazel_info_file` are now substituted. Rename `bazel_stamp_file` to `bazel_version_file` as they were both substituted with the same value.
 
+### `pkg_web/pkg_web.bzl` no longer exports `move_files` as public API ([#2159](https://github.com/bazelbuild/rules_nodejs/issues/2159))
+The `move_files` function from `pkg_web.bzl` is no longer public API and its usages should be removed.
+
 # Migrating to 2.0
 
 ### Loading custom rules from npm packages
