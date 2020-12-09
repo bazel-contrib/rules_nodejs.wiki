@@ -1,3 +1,39 @@
+# Migrating to 3.0
+
+### Removal of the `@bazel/karma` package ([#2313](https://github.com/bazelbuild/rules_nodejs/pull/2313))
+
+The `@bazel/karma` package has now been deprecated and will no longer be published. The existing `karma_web_test` and `karma_web_test_suite` rules have moved to `@bazel/concatjs` (see [Introducing `@bazel/concatjs`](https://github.com/bazelbuild/rules_nodejs/wiki/Home#introducing-bazelconcatjs) for an information on this new package). 
+
+Remove references to `npm_bazel_karma_dependencies` in the `WORKSPACE` file:
+```
+load("@npm//@bazel/karma:package.bzl", "npm_bazel_karma_dependencies")
+npm_bazel_karma_dependencies()
+```
+
+[Buildozer](https://github.com/bazelbuild/buildtools/tree/master/buildozer) can be used to update the load statements in existing `BUILD[.bazel]` files.
+```
+npx @bazel/buildozer 'replace_load @npm//@bazel/concatjs:index.bzl karma_web_test_suite' //...:__pkg__
+npx @bazel/buildozer 'replace_load @npm//@bazel/concatjs:index.bzl karma_web_test' //...:__pkg__
+```
+
+Finally, remove the `package.json` dependency on `@bazel/karma` and replace it with `@bazel/concatjs`
+
+In some cases, it's likely possible to use the generated `karma_test` rules directly by installing `karma` and using `load("@npm//karma:index.bzl", "karma_test")`.
+
+### Rename `ts_devserver` -> `concatjs_devserver` ([#2239](https://github.com/bazelbuild/rules_nodejs/pull/2239))
+
+`ts_devserver` has been renamed to `concactjs_devserver` and moved into the `@bazel/concatjs` package (see [Introducing `@bazel/concatjs`](https://github.com/bazelbuild/rules_nodejs/wiki/Home#introducing-bazelconcatjs) for an information on this new package).
+
+[Buildozer](https://github.com/bazelbuild/buildtools/tree/master/buildozer) can be used to update the load statements in existing `BUILD[.bazel]` files.
+```
+npx @bazel/buildozer 'new_load @npm//@bazel/concatjs:index.bzl concatjs_devserver' //...:__pkg__
+npx @bazel/buildozer 'set kind concatjs_devserver' //...:%ts_devserver
+npx @bazel/buildozer 'fix unusedLoads' //...:__pkg__
+```
+
+### Introducing `@bazel/concatjs`
+
+
 # Migrating to 2.0
 
 ### Loading custom rules from npm packages
