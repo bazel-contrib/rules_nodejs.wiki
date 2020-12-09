@@ -73,7 +73,7 @@ pkg_npm(
 )
 ```
 
-### Rollup `config_file` no longer substitutes `bazel_stamp_file`
+### Rollup `config_file` no longer substitutes `bazel_stamp_file` ([#2312](https://github.com/bazelbuild/rules_nodejs/pull/2312))
 The `config_file` used for `rollup_bundle` no longer substitutes `bazel_stamp_file`, only `bazel_version_file` and `bazel_info_file` are now substituted. Rename `bazel_stamp_file` to `bazel_version_file` as they were both substituted with the same value.
 
 # Migrating to 2.0
