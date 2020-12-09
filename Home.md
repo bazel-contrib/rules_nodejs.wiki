@@ -32,7 +32,7 @@ npx @bazel/buildozer 'fix unusedLoads' //...:__pkg__
 ```
 
 ### Introducing `@bazel/concatjs`
-
+3.0 introduces a new NPM package, `@bazel/concatjs`. This is now the home for all `concatjs` based rules, such as `karma_web_test` and `ts_devserver`. This package closely mirrors the internal toolchain used in Google. Users may decide to use this toolchain, but there are tradeoffs in complexity (for example, `ts_devserver` requires all sources as named AMD bundles), it's often recommended to use alternatives to this package where possible.
 
 # Migrating to 2.0
 
