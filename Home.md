@@ -44,6 +44,38 @@ load("@npm//:install_bazel_dependencies.bzl", "install_bazel_dependencies")
 install_bazel_dependencies(suppress_warning = True)
 ```
 
+### Removal of `pkg_npm#replace_with_version` ([#2312](https://github.com/bazelbuild/rules_nodejs/pull/2312))
+`replace_with_version` on `pkg_npm` was deprecated and has now been removed. Users should use `substitutions` instead.
+
+
+```
+pkg_npm(
+    name = "publish",
+    ...
+    replace_with_version = "my_version_placeholder",
+    substitutions = {
+        "replace_me": "replaced",
+    },
+    ...
+)
+```
+
+becomes:
+```
+pkg_npm(
+    name = "publish",
+    ...
+    substitutions = {
+        "my_version_placeholder": "{BUILD_SCM_VERSION}",
+        "replace_me": "replaced",
+    },
+    ...
+)
+```
+
+### Rollup `config_file` no longer substitutes `bazel_stamp_file`
+The `config_file` used for `rollup_bundle` no longer substitutes `bazel_stamp_file`, only `bazel_version_file` and `bazel_info_file` are now substituted. Rename `bazel_stamp_file` to `bazel_version_file` as they were both substituted with the same value.
+
 # Migrating to 2.0
 
 ### Loading custom rules from npm packages
