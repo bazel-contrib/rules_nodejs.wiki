@@ -30,6 +30,8 @@ Finally, remove the `package.json` dependency on `@bazel/karma` and replace it w
 
 In some cases, it's likely possible to use the generated `karma_test` rules directly by installing `karma` and using `load("@npm//karma:index.bzl", "karma_test")`.
 
+If you also had a peer dependency on `jasmine-core` for `@bazel/karma` this can also be removed as it is no longer required (see [2253](https://github.com/bazelbuild/rules_nodejs/issues/2253))
+
 ### Rename `ts_devserver` -> `concatjs_devserver` ([#2239](https://github.com/bazelbuild/rules_nodejs/pull/2239))
 
 `ts_devserver` has been renamed to `concactjs_devserver` and moved into the `@bazel/concatjs` package (see [Introducing `@bazel/concatjs`](https://github.com/bazelbuild/rules_nodejs/wiki/Home#introducing-bazelconcatjs) for more information on this new package).
@@ -88,6 +90,29 @@ The `config_file` used for `rollup_bundle` no longer substitutes `bazel_stamp_fi
 
 ### `pkg_web/pkg_web.bzl` no longer exports `move_files` as public API ([#2159](https://github.com/bazelbuild/rules_nodejs/issues/2159))
 The `move_files` function from `pkg_web.bzl` is no longer public API and its usages should be removed.
+
+
+### `ts_project#extends` no longer takes a list ([#2266](https://github.com/bazelbuild/rules_nodejs/pull/2266))
+Previously, the `extends` attr on `ts_project` took a list, it now takes a single label from a `ts_config` rule, or a `tsconfig.json` file.
+
+### `strict_visibility` on `yarn_install` and `npm_install` now defaults `True` ([#2199](https://github.com/bazelbuild/rules_nodejs/issues/2199))
+In 2.x, the `npm_install` and `yarn_install` rules introduced a `strict_visibility` flag which applied limited visibility to transitive dependencies from resolved from the `package.json` file. This flag has now been flipped to default to `True`. All dependencies that are now referenced from external npm / yarn install rules must now be present in the given `package.json` file.
+
+To opt out of this behaviour, set `strict_visibility` to `False` on the `npm_install` or `yarn_install` repo rule:
+
+```
+npm_install(
+    name = "npm",
+    strict_visibility = False,
+    ...
+)
+
+yarn_install(
+    name = "npm",
+    strict_visibility = False,
+    ...
+)
+```
 
 # Migrating to 2.0
 
