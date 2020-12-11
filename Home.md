@@ -1,5 +1,15 @@
 # Migrating to 3.0
 
+### --bazel_patch_module_resolver now defaults to false ([#2324](https://github.com/bazelbuild/rules_nodejs/pull/2324))
+
+This option to `nodejs_binary` causes us to monkey-patch the implementation of `require()` in NodeJS, so that it becomes "Bazel-aware" and
+knows how to resolve between the source folder and the output folder. However it has always had a compatibility problem. Subprocesses and code that uses alternate resolvers like https://www.npmjs.com/package/resolve don't get the patches, and patching `require()` is a risky undertaking that can cause bugs.
+
+If this breaks you, the quickest fix is to flip the flag back on a nodejs_binary/nodejs_test/npm_package_bin with `templated_args = ["--bazel_patch_module_resolver"]`, see #2344 as an example.
+
+One effect of the patched require() is to make the source tree and the `bazel-out` output tree appear to be joined by reading from Bazel's "runfiles" symlink forest. This can be achieved instead in programs you control (including tests) by using our Runfiles helper library. See #2341 as an example. Note that since the Runfiles helper library is distributed as part of our "built-in" package installed in your WORKSPACE file, you reference its path with an Environment variable like `require(process.env['BAZEL_NODE_RUNFILES_HELPER'])` unlike an npm-installed package.
+
+
 ### Removal of the `@bazel/karma` package ([#2313](https://github.com/bazelbuild/rules_nodejs/pull/2313))
 
 The `@bazel/karma` package has now been deprecated and will no longer be published. The existing `karma_web_test` and `karma_web_test_suite` rules have moved to `@bazel/concatjs` (see [Introducing `@bazel/concatjs`](https://github.com/bazelbuild/rules_nodejs/wiki/Home#introducing-bazelconcatjs) for more information on this new package). 
