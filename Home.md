@@ -1,14 +1,5 @@
 # Migrating to 3.0
 
-### Frozen lockfiles by default
-
-For both `yarn_install` and `npm_install` we now fail if the lockfile is out-of-date, rather than update it.
-This assumes you'll use the tooling to manually update the lockfile as needed.
-
-`yarn_install` now passes `--frozen_lockfile` by default, but you can use `yarn_install(frozen_lockfile = False)` to go back to the old behavior.
-
-`npm_install` now has an attribute `npm_command` that defaults to `ci` but you can set it to `install` to go back to the old behavior.
-
 ### --bazel_patch_module_resolver now defaults to false ([#2324](https://github.com/bazelbuild/rules_nodejs/pull/2324))
 
 This option to `nodejs_binary` causes us to monkey-patch the implementation of `require()` in NodeJS, so that it becomes "Bazel-aware" and
