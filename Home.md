@@ -114,6 +114,27 @@ yarn_install(
 )
 ```
 
+### stricter TS typechecks
+
+tsetse, our third-party strictness plugin for TypeScript under `ts_library`, now checks for more patterns, for example you might get an error like
+
+```
+error TS21231: [tsetse] type assert `JSON.parse() as SomeExplicitType` for type & optimization safety.
+See http://tsetse.info/must-type-assert-json-parse.
+```
+
+you can either repair the code in the way it suggests, or disable the check. To do the latter, in your tsconfig.json do this:
+
+```
+{
+    "compilerOptions": {
+        "plugins": [
+            {"name": "@bazel/tsetse", "disabledRules": ["must-type-assert-json-parse"]}
+        ]
+    }
+}
+```
+
 # Migrating to 2.0
 
 ### Loading custom rules from npm packages
