@@ -7,7 +7,7 @@ knows how to resolve between the source folder and the output folder. However it
 
 If this breaks you, the quickest fix is to flip the flag back on a nodejs_binary/nodejs_test/npm_package_bin with `templated_args = ["--bazel_patch_module_resolver"]`, see [#2344](https://github.com/bazelbuild/rules_nodejs/pull/2344) as an example.
 
-One effect of the patched require() is to make the source tree and the `bazel-out` output tree appear to be joined by reading from Bazel's "runfiles" symlink forest. This can be achieved instead in programs you control (including tests) by using our Runfiles helper library. See (#2341)[https://github.com/bazelbuild/rules_nodejs/pull/2341] as an example. Note that since the Runfiles helper library is distributed as part of our "built-in" package installed in your WORKSPACE file, you reference its path with an Environment variable like `require(process.env['BAZEL_NODE_RUNFILES_HELPER'])` unlike an npm-installed package.
+One effect of the patched require() is to make the source tree and the `bazel-out` output tree appear to be joined by reading from Bazel's "runfiles" symlink forest. This can be achieved instead in programs you control (including tests) by using our Runfiles helper library. See [#2341](https://github.com/bazelbuild/rules_nodejs/pull/2341) as an example. Note that since the Runfiles helper library is distributed as part of our "built-in" package installed in your WORKSPACE file, you reference its path with an Environment variable like `require(process.env['BAZEL_NODE_RUNFILES_HELPER'])` unlike an npm-installed package.
 
 
 ### Removal of the `@bazel/karma` package ([#2313](https://github.com/bazelbuild/rules_nodejs/pull/2313))
