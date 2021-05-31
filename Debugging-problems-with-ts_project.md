@@ -38,6 +38,8 @@ This likely means two different Bazel targets tried to write the same output fil
 
 You may find that the program contained a `.ts` file rather than the corresponding `.d.ts` file.
 
+Also see https://github.com/microsoft/TypeScript/issues/22208 - it's possible that TypeScript is resolving a `.ts` input where it should have used a `.d.ts` from another compilation.
+
 # TS6059: File is not under 'rootDir'
 
 This can happen under `spawn_strategy=standalone` (the default on Windows).
