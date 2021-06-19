@@ -1,3 +1,19 @@
+# Migrating to exports_directories_only
+
+rules_nodejs 3.6.0 introduced `exports_directories_only` attributes on `npm_install` and `yarn_install` that reduce the number of files Bazel has to work with, making builds a lot faster. See https://docs.aspect.dev/bazelbuild/rules_nodejs/3.6.0/docs/builtins.html#npm_install-exports_directories_only
+
+## ts_library
+
+ts_library doesn't work with this install mode at all.
+
+## sass_library
+
+rules_sass doesn't really support third-party dependencies directly.
+Many people have worked around this by passing files from node_modules into a sass_library rule as discussed in https://github.com/bazelbuild/rules_sass/issues/98
+However that approach won't work with directory artifacts.
+
+We suggest switching to the vanilla `sass` rule instead, see [this example](https://github.com/bazelbuild/rules_nodejs/blob/3.6.0/examples/react_webpack/BUILD.bazel#L6)
+
 # Migrating to 3.0
 
 ### --bazel_patch_module_resolver now defaults to false ([#2324](https://github.com/bazelbuild/rules_nodejs/pull/2324))
