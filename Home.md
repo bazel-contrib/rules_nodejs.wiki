@@ -37,12 +37,10 @@ def sass_binary(name, src, output_style = "compressed", include_paths = [], outp
             "--load-path=external/npm/node_modules/",  # for node modules
             "--load-path=$(BINDIR)",                   # for generated files
         ] + [
-            # custom include_paths
-            "--load-path=%s" % p
+            "--load-path=%s" % p                       # custom include_paths
             for p in include_paths
         ] + [
-            # custom include_paths for generated files
-            "--load-path=$(BINDIR)/%s" % p
+            "--load-path=$(BINDIR)/%s" % p             # custom include_paths for generated files
             for p in include_paths
         ],
         data = [src] + deps,
