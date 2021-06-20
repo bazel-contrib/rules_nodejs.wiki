@@ -12,7 +12,43 @@ rules_sass doesn't really support third-party dependencies directly.
 Many people have worked around this by passing files from node_modules into a sass_library rule as discussed in https://github.com/bazelbuild/rules_sass/issues/98
 However that approach won't work with directory artifacts.
 
-We suggest switching to the vanilla `sass` rule instead, see [this example](https://github.com/bazelbuild/rules_nodejs/blob/3.6.0/examples/react_webpack/BUILD.bazel#L6)
+We suggest switching to the vanilla `sass` rule instead, see [this example](https://github.com/bazelbuild/rules_nodejs/blob/3.6.0/examples/react_webpack/BUILD.bazel#L6) or the following macros which should align with the `rules_sass` rules:
+
+```
+def sass_library(name, srcs, deps = [], **args):
+    native.filegroup(
+        name = name,
+        srcs = srcs + deps,
+        **args
+    )
+
+def sass_binary(name, src, output_style = "compressed", include_paths = [], output_name = None, deps = [], **args):
+    output_name = output_name if output_name else src.replace(".scss", "").replace(":", "") + ".css"
+
+    sass(
+        name = name,
+        outs = [output_name, "%s.map" % output_name],
+        args = [
+            "$(execpath %s)" % src,
+            "$(execpath %s)" % output_name,
+            "--style=%s" % output_style,
+            "--no-error-css",                          # don't output any files on error
+            "--quiet",                                 # don't output warnings
+            "--load-path=external/npm/node_modules/",  # for node modules
+            "--load-path=$(BINDIR)",                   # for generated files
+        ] + [
+            # custom include_paths
+            "--load-path=%s" % p
+            for p in include_paths
+        ] + [
+            # custom include_paths for generated files
+            "--load-path=$(BINDIR)/%s" % p
+            for p in include_paths
+        ],
+        data = [src] + deps,
+        **args
+    )
+```
 
 # Migrating to 3.0
 
