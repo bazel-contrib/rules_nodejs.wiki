@@ -42,9 +42,9 @@ Z
 
 ## Toolchain definition
 
-The toolchain name is now controlled by the WORKSPACE file. The hard-coded `@nodejs` repo no longer exists.
+The toolchain name is now controlled by the `WORKSPACE` file. The hard-coded `@nodejs` repo no longer exists.
 
-In the examples below, we assume you used `name "my_node"` in your call to `nodejs_register_toolchains`.
+In the examples below, we assume you used `name = "my_node"` in your call to `nodejs_register_toolchains`.
 
 If you explicitly used a label like `@nodejs//:node`, you can find a platform-specific variant at `@my_node_linux_amd64//:node`.
 
