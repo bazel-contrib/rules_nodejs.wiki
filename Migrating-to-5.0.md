@@ -29,7 +29,7 @@ You'll have to continue using `node_repositories` for now. Follow https://github
 
 ## Users of "user managed dependencies"
 
-You`ll have to continue using `node_repositories` for now. We would like to remove this feature. Please tell us in https://github.com/bazelbuild/rules_nodejs/issues/3176 if you still rely on it.
+You'll have to continue using `node_repositories` for now. We would like to remove this feature. Please tell us in https://github.com/bazelbuild/rules_nodejs/issues/3176 if you still rely on it.
 
 # Updated defaults
 
