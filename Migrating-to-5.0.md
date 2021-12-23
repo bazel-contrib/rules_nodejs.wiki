@@ -23,6 +23,18 @@ nodejs_register_toolchains(
 )
 ```
 
+`npm_install` and `yarn_install` are repository rules, which means they can't use Bazel's toolchain resolution to see what you registered.
+By default, they'll look for "nodejs", and so if you use `name = "nodejs"` like the example above, then no changes are needed.
+
+If you choose a different name, you have to tell `npm_install` and `yarn_install` what it is, e.g.
+
+```starlark
+npm_install(
+    node_repository = "my_node",
+    ...
+)
+```
+
 ## Users of vendored_yarn
 
 You'll have to continue using `node_repositories` for now. Follow https://github.com/bazelbuild/rules_nodejs/issues/3175 for a migration path.
@@ -31,20 +43,40 @@ You'll have to continue using `node_repositories` for now. Follow https://github
 
 You'll have to continue using `node_repositories` for now. We would like to remove this feature. Please tell us in https://github.com/bazelbuild/rules_nodejs/issues/3176 if you still rely on it.
 
+## nodejs_image from rules_docker
+
+Get new release of rules_docker after commit TODO
+and add attribute to `nodejs_image` pointing to the node toolchain you registered,
+e.g. `node_repository_name = "my_node_linux_amd64"`
+
 # Updated defaults
+
+The default nodejs version is now 16.12.0.
+To go back to the previous default, put this in your WORKSPACE:
+
+```starlark
+nodejs_register_toolchains(
+    node_version = "14.17.5",
+)
+```
 
 Default version of Node is now X
 and Yarn is Y
 to continue using the previous default:
 Z
 
+# exports_directories_only
+
+TODO: greg
+ npm_umd_bundle can't work with exports_directories_only. https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
+
 # Moved
 
 ## Toolchain definition
 
-The toolchain name is now controlled by the `WORKSPACE` file. The hard-coded `@nodejs` repo no longer exists.
+The toolchain name is now controlled by the WORKSPACE file. The hard-coded `@nodejs` repo no longer exists.
 
-In the examples below, we assume you used `name = "my_node"` in your call to `nodejs_register_toolchains`.
+In the examples below, we assume you used `name "my_node"` in your call to `nodejs_register_toolchains`.
 
 If you explicitly used a label like `@nodejs//:node`, you can find a platform-specific variant at `@my_node_linux_amd64//:node`.
 
@@ -52,6 +84,13 @@ Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a 
 Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
 
 See e2e/core for example of using the toolchain.
+
+If you used our platform definitions, they have changed from e.g.
+`--platforms=@build_bazel_rules_nodejs//toolchains/node:darwin_amd64` to
+`--platforms=@rules_nodejs//nodejs:darwin_amd64"`
+
+However, the new toolchain declares compatibility with the execution platform (node running as a tool to produce outputs),
+not with the target platform. So there's no need to pass a `--platforms` flag at this time, since we still don't cross-compile anything to the target platform.
 
 ## angular
 
@@ -67,6 +106,13 @@ The `@bazel/labs` package has been removed, and is no longer published to npm. T
 ## ts_library
 
 The `ts_library` rule is now in the `@bazel/concatjs` package.
+The `@build_bazel_rules_typescript` workspace no longer exists, the code was moved into the concatjs package.
+
+## nodejs_binary attrs
+
+repository_args todo https://github.com/bazelbuild/rules_nodejs/commit/90c7fe07e086c8ba63e0e75cb65a181b90e0960e
+node todo https://github.com/bazelbuild/rules_nodejs/commit/cb8374633a93724c4df4be19ebfa09a0c81339c2
+
 
 # Reduced maintenance scope
 
