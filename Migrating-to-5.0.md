@@ -72,6 +72,10 @@ TODO: greg
 
 # Moved
 
+## Dropped providers
+
+todo Greg https://github.com/bazelbuild/rules_nodejs/commit/7f688a95c9002a9e5148f218dfa9f1ea6464f50a
+
 ## Toolchain definition
 
 The toolchain name is now controlled by the WORKSPACE file. The hard-coded `@nodejs` repo no longer exists.
