@@ -14,7 +14,8 @@ rules_nodejs_dependencies()
 
 Next, you can remove usage of `node_repositories`, which is now deprecated.
 
-load("@build_bazel_rules_nodejs//nodejs:repositories.bzl", "nodejs_register_toolchains", "rules_nodejs_dependencies")
+```starlark
+load("@build_bazel_rules_nodejs//nodejs:repositories.bzl", "nodejs_register_toolchains")
 
 nodejs_register_toolchains(
     # You can choose whatever name you like for the node toolchains, or register more than one version.
