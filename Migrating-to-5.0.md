@@ -13,12 +13,13 @@ rules_nodejs_dependencies()
 ```
 
 Next, you can remove usage of `node_repositories`, which is now deprecated.
+In its place, you should register toolchains:
 
 ```starlark
-load("@build_bazel_rules_nodejs//nodejs:repositories.bzl", "nodejs_register_toolchains")
+load("@rules_nodejs//nodejs:repositories.bzl", "nodejs_register_toolchains")
 
 nodejs_register_toolchains(
-    # You can choose whatever name you like for the node toolchains, or register more than one version.
+    # You can choose whatever name you like for the node toolchains, and can register more than one version.
     name = "nodejs",
 )
 ```
@@ -45,7 +46,7 @@ You'll have to continue using `node_repositories` for now. We would like to remo
 
 ## nodejs_image from rules_docker
 
-Get new release of rules_docker after commit TODO
+Get new release of rules_docker after commit https://github.com/bazelbuild/rules_docker/commit/8a4f73fb29a64ba813087220b200f49a1ca10faa
 and add attribute to `nodejs_image` pointing to the node toolchain you registered,
 e.g. `node_repository_name = "my_node_linux_amd64"`
 
@@ -82,12 +83,12 @@ The toolchain name is now controlled by the WORKSPACE file. The hard-coded `@nod
 
 In the examples below, we assume you used `name "my_node"` in your call to `nodejs_register_toolchains`.
 
-If you explicitly used a label like `@nodejs//:node`, you can find a platform-specific variant at `@my_node_linux_amd64//:node`.
+Breaking changes:
 
-Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a nodejs toolchain.
-Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
+- If you explicitly used a label like `@nodejs//:node`, you can find a platform-specific variant at `@my_node_linux_amd64//:node`.
+- Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a nodejs toolchain. Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
 
-See e2e/core for example of using the toolchain.
+> See e2e/core for example of using the toolchain.
 
 If you used our platform definitions, they have changed from e.g.
 `--platforms=@build_bazel_rules_nodejs//toolchains/node:darwin_amd64` to
@@ -120,7 +121,7 @@ node todo https://github.com/bazelbuild/rules_nodejs/commit/cb8374633a93724c4df4
 
 # Reduced maintenance scope
 
-The concatjs package is now in "maintenance mode". Since no one from Google participates in rules_nodejs, it has been impossible for us to keep this code up-to-date with what Google develops internally, and it is a complex package that OSS maintainers don't have time for.
+The concatjs package is now in "maintenance mode". Since no one from Google participates in rules_nodejs, it has been impossible for us to keep this code up-to-date with what Google develops internally, and it is a complex package that OSS maintainers don't have time for. In the future we will probably deprecate this package unless new maintainers want to take it over.
 
 
 
