@@ -7,13 +7,16 @@ However now that Bazel 5.0 has [bzlmod](https://docs.bazel.build/versions/main/b
 You need to update your `WORKSPACE` file to install the dependencies. Note that WORKSPACE ordering is critical, so if you need to override versions of rules_nodejs dependencies, you must do it *before* this code.
 
 ```
-load("@build_bazel_rules_nodejs//nodejs:repositories.bzl", "rules_nodejs_dependencies")
+load("@build_bazel_rules_nodejs//:repositories.bzl", "build_bazel_rules_nodejs_dependencies")
 
-rules_nodejs_dependencies()
+build_bazel_rules_nodejs_dependencies()
 ```
 
-Next, you can remove usage of `node_repositories`, which is now deprecated.
-In its place, you should register toolchains:
+## New toolchains (optional)
+
+You can optionally remove usage of `node_repositories`, which is now just a
+["syntax sugar" macro for the underlying rules](https://github.com/bazelbuild/rules_nodejs/blob/5.x/internal/node/node_repositories.bzl#L27).
+In its place, you can register toolchains:
 
 ```starlark
 load("@rules_nodejs//nodejs:repositories.bzl", "nodejs_register_toolchains")
@@ -36,17 +39,21 @@ npm_install(
 )
 ```
 
-## Users of vendored_yarn
+## Users of vendored_yarn and vendored_node
 
-You'll have to continue using `node_repositories` for now. Follow https://github.com/bazelbuild/rules_nodejs/issues/3175 for a migration path.
+We've simplified these. You can now just pass a `yarn` attribute to `yarn_install` pointing to whatever yarn binary you'd like to use.
+For vendoring node (or building it from source) you can register the toolchain yourself rather than use our helper.
+
+See the updated documentation and the [example](https://github.com/bazelbuild/rules_nodejs/tree/5.x/examples/vendored_node_and_yarn)
 
 ## Users of "user managed dependencies"
 
-You'll have to continue using `node_repositories` for now. We would like to remove this feature. Please tell us in https://github.com/bazelbuild/rules_nodejs/issues/3176 if you still rely on it.
+This was a very early method for manually running a `bazel run` command to install your npm dependencies, by passing a `package_json` list to `node_repositories`.
+We removed this feature. Please tell us in https://github.com/bazelbuild/rules_nodejs/issues/3176 if you still rely on it.
 
 ## nodejs_image from rules_docker
 
-Get new release of rules_docker after commit https://github.com/bazelbuild/rules_docker/commit/8a4f73fb29a64ba813087220b200f49a1ca10faa
+Our toolchains refactor broke the `nodejs_image` rule, so you need to get new release of rules_docker after commit https://github.com/bazelbuild/rules_docker/commit/8a4f73fb29a64ba813087220b200f49a1ca10faa
 and add attribute to `nodejs_image` pointing to the node toolchain you registered,
 e.g. `node_repository_name = "my_node_linux_amd64"`
 
@@ -61,15 +68,13 @@ nodejs_register_toolchains(
 )
 ```
 
-Default version of Node is now X
-and Yarn is Y
-to continue using the previous default:
-Z
-
 # exports_directories_only
 
-TODO: greg
- npm_umd_bundle can't work with exports_directories_only. https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
+Some rules only work by referencing labels nested inside npm packages, so you must set `exports_directories_only` to False
+on your `npm_install`/`yarn_install`:
+
+- `npm_umd_bundle`, see https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
+- `ts_library`
 
 # Moved
 
@@ -79,16 +84,17 @@ todo Greg https://github.com/bazelbuild/rules_nodejs/commit/7f688a95c9002a9e5148
 
 ## Toolchain definition
 
-The toolchain name is now controlled by the WORKSPACE file. The hard-coded `@nodejs` repo no longer exists.
+The toolchain name is now controlled by the WORKSPACE file. The hard-coded `@nodejs` repo is no longer required, you may name it whatever you like.
 
 In the examples below, we assume you used `name "my_node"` in your call to `nodejs_register_toolchains`.
 
 Breaking changes:
 
 - If you explicitly used a label like `@nodejs//:node`, you can find a platform-specific variant at `@my_node_linux_amd64//:node`.
-- Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a nodejs toolchain. Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
+- Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a nodejs toolchain.
+- Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
 
-> See e2e/core for example of using the toolchain.
+> See examples/toolchain for example of using the toolchain.
 
 If you used our platform definitions, they have changed from e.g.
 `--platforms=@build_bazel_rules_nodejs//toolchains/node:darwin_amd64` to
