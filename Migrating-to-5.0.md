@@ -76,6 +76,18 @@ on your `npm_install`/`yarn_install`:
 - `npm_umd_bundle`, see https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
 - `ts_library`
 
+## esbuild
+
+Users must now explicitly set the value of the `npm_repository` attribute on the `esbuild_repositories` rule. Previously this defaulted to `npm`, but is now mandatory.
+
+If your npm workspace was named `npm`, then the following will return you back to the default:
+
+```
+esbuild_repositories(
+    npm_repository = "npm",
+)
+```
+
 # Moved
 
 ## Dropped providers
@@ -123,18 +135,6 @@ The `@build_bazel_rules_typescript` workspace no longer exists, the code was mov
 
 repository_args todo https://github.com/bazelbuild/rules_nodejs/commit/90c7fe07e086c8ba63e0e75cb65a181b90e0960e
 node todo https://github.com/bazelbuild/rules_nodejs/commit/cb8374633a93724c4df4be19ebfa09a0c81339c2
-
-## esbuild
-
-Users must now explicitly set the value of the `npm_repository` attribute on the `esbuild_repositories` rule. Previously this defaulted to `npm`, but is now mandatory.
-
-If your npm workspace was named `npm`, then the following will return you back to the default:
-
-```
-esbuild_repositories(
-    npm_repository = "npm",
-)
-```
 
 
 # Reduced maintenance scope
