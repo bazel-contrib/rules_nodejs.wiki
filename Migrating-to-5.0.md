@@ -128,6 +128,14 @@ node todo https://github.com/bazelbuild/rules_nodejs/commit/cb8374633a93724c4df4
 
 Users must now explicitly set the value of the `npm_repository` attribute on the `esbuild_repositories` rule. Previously this defaulted to `npm`, but is now mandatory.
 
+If your npm workspace was named `npm`, then the following will return you back to the default:
+
+```
+esbuild_repositories(
+    npm_repository = "npm",
+)
+```
+
 
 # Reduced maintenance scope
 
