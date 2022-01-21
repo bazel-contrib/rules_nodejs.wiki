@@ -68,7 +68,7 @@ nodejs_register_toolchains(
 )
 ```
 
-# exports_directories_only
+## exports_directories_only
 
 Some rules only work by referencing labels nested inside npm packages, so you must set `exports_directories_only` to False
 on your `npm_install`/`yarn_install`:
@@ -103,14 +103,14 @@ If you used our platform definitions, they have changed from e.g.
 However, the new toolchain declares compatibility with the execution platform (node running as a tool to produce outputs),
 not with the target platform. So there's no need to pass a `--platforms` flag at this time, since we still don't cross-compile anything to the target platform.
 
-## angular
+## Angular
 
 `@bazel/angular` is a minimal plugin for the Angular CLI builders system (aka. architect) teaching the `ng` command how to spawn `bazel` for build and test steps.
 
 It has been moved from this repo and can now be found in https://github.com/just-jeb/angular-builders
 Thanks to @just-jeb for taking on maintenance of this code!
 
-## labs
+## Labs
 
 The `@bazel/labs` package has been removed, and is no longer published to npm. This repo doesn't contain support for protocol buffers or gRPC.
 
@@ -123,6 +123,10 @@ The `@build_bazel_rules_typescript` workspace no longer exists, the code was mov
 
 repository_args todo https://github.com/bazelbuild/rules_nodejs/commit/90c7fe07e086c8ba63e0e75cb65a181b90e0960e
 node todo https://github.com/bazelbuild/rules_nodejs/commit/cb8374633a93724c4df4be19ebfa09a0c81339c2
+
+## esbuild
+
+Users must now explicitly set the value of the `npm_repository` attribute on the `esbuild_repositories` rule. Previously this defaulted to `npm`, but is now mandatory.
 
 
 # Reduced maintenance scope
