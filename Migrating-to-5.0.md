@@ -53,7 +53,8 @@ We removed this feature. Please tell us in https://github.com/bazelbuild/rules_n
 
 ## nodejs_image from rules_docker
 
-Our toolchains refactor broke the `nodejs_image` rule, so you need to get new release of rules_docker after commit https://github.com/bazelbuild/rules_docker/commit/8a4f73fb29a64ba813087220b200f49a1ca10faa
+Our toolchains refactor broke the `nodejs_image` rule, so you need to update rules_docker to
+https://github.com/bazelbuild/rules_docker/releases/tag/v0.23.0 or greater (to get [this commit](https://github.com/bazelbuild/rules_docker/commit/8a4f73fb29a64ba813087220b200f49a1ca10faa))
 and add attribute to `nodejs_image` pointing to the node toolchain you registered,
 e.g. `node_repository_name = "my_node_linux_amd64"`.
 Also add attribute `include_node_repo_args = False`.
