@@ -39,6 +39,19 @@ npm_install(
 )
 ```
 
+## exports_directories_only
+
+This is now enabled by default.
+
+The default for `package_path` is now the folder containing the package.json file. If yours is nested but you expect to resolve from it in parent directories, you can return to the previous default with `package_path = "/"`. See https://github.com/bazelbuild/rules_nodejs/issues/3291
+
+Some rules only work by referencing labels nested inside npm packages, so you must set `exports_directories_only` to False
+on your `npm_install`/`yarn_install`:
+
+- `jasmine_node_test` is being fixed in https://github.com/bazelbuild/rules_nodejs/issues/3280
+- `npm_umd_bundle`, see https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
+- `ts_library`
+
 ## Yarn custom repositories
 
 The `yarn_repositories` attribute was renamed to `yarn_releases`, as we now have a `yarn_repositories` repository rule.
@@ -66,6 +79,8 @@ and add attribute to `nodejs_image` pointing to the node toolchain you registere
 e.g. `node_repository_name = "my_node_linux_amd64"`.
 Also add attribute `include_node_repo_args = False`.
 
+You may also need to add more `rootDirs` entries to tsconfig since there is another output directory, see https://github.com/bazelbuild/rules_docker/pull/1963#issuecomment-1022315924
+
 # Updated defaults
 
 The default nodejs version is now 16.12.0.
@@ -76,14 +91,6 @@ nodejs_register_toolchains(
     node_version = "14.17.5",
 )
 ```
-
-## exports_directories_only
-
-Some rules only work by referencing labels nested inside npm packages, so you must set `exports_directories_only` to False
-on your `npm_install`/`yarn_install`:
-
-- `npm_umd_bundle`, see https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
-- `ts_library`
 
 ## esbuild
 
