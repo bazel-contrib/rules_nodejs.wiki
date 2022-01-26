@@ -39,6 +39,13 @@ npm_install(
 )
 ```
 
+## Yarn custom repositories
+
+The `yarn_repositories` attribute was renamed to `yarn_releases`, as we now have a `yarn_repositories` repository rule.
+
+Doc:
+https://bazelbuild.github.io/rules_nodejs/Core.html#yarn_repositories-yarn_releases
+
 ## Users of vendored_yarn and vendored_node
 
 We've simplified these. You can now just pass a `yarn` attribute to `yarn_install` pointing to whatever yarn binary you'd like to use.
