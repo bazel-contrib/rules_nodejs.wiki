@@ -41,16 +41,18 @@ npm_install(
 
 ## exports_directories_only
 
-This is now enabled by default.
+This is now enabled by default, as it is a major performance improvement for all node actions that use npm packages.
 
-The default for `package_path` is now the folder containing the package.json file. If yours is nested but you expect to resolve from it in parent directories, you can return to the previous default with `package_path = "/"`. See https://github.com/bazelbuild/rules_nodejs/issues/3291
+If it causes problems, we recommend turning it off by setting `exports_directories_only` to False
+on your `npm_install`/`yarn_install`. Leave yourself a TODO here. Then after the rest of the 5.0 upgrade has landed, you can return to getting this working.
 
-Some rules only work by referencing labels nested inside npm packages, so you must set `exports_directories_only` to False
-on your `npm_install`/`yarn_install`:
+Some rules only work by referencing labels nested inside npm packages and therefore require turning off `exports_directories_only`
 
 - `jasmine_node_test` is being fixed in https://github.com/bazelbuild/rules_nodejs/issues/3280
 - `npm_umd_bundle`, see https://github.com/bazelbuild/rules_nodejs/commit/c87ec6b084cdb95ec2503256bf2ef222fbca6b77
 - `ts_library`
+
+Related, the default for `package_path` of `npm_install`/`yarn_install` is now the folder containing the package.json file. If yours is nested but you expect to resolve from it in parent directories, you can return to the previous default with `package_path = "/"`. See https://github.com/bazelbuild/rules_nodejs/issues/3291
 
 ## Yarn custom repositories
 
