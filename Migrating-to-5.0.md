@@ -123,6 +123,7 @@ Breaking changes:
 - If you explicitly used a label like `@nodejs//:node`, you can find a platform-specific variant at `@my_node_linux_amd64//:node`.
 - Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a nodejs toolchain.
 - Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
+- To run node from the command line, use `@nodejs_host//:node` as documented here: https://bazelbuild.github.io/rules_nodejs/repositories.html#nodejs_host
 
 > See examples/toolchain for example of using the toolchain.
 
