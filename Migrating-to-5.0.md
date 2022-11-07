@@ -2,7 +2,6 @@
 
 Prior to 5.0, the build_bazel_rules_nodejs workspace had zero starlark dependencies, because transitive handling of them in `WORKSPACE` was so difficult for users to get right.
 However now that Bazel 5.0 has [bzlmod](https://docs.bazel.build/versions/main/bzlmod.html) to manage these transitive dependencies, we feel it's the right time to add dependencies.
-(Documentation for using rules_nodejs with bzlmod will be added soon)
 
 You need to update your `WORKSPACE` file to install the dependencies. Note that WORKSPACE ordering is critical, so if you need to override versions of rules_nodejs dependencies, you must do it *before* this code.
 
@@ -124,6 +123,7 @@ Breaking changes:
 - Custom rules should now use `@rules_nodejs//nodejs:toolchain_type` to request a nodejs toolchain.
 - Genrules should now use `@my_node_toolchains//:resolved_toolchain`.
 - To run node from the command line, use `@nodejs_host//:node` as documented here: https://bazelbuild.github.io/rules_nodejs/repositories.html#nodejs_host
+- If use used `@nodejs//:yarn`, this is now in a dedicated external yarn repository: `@yarn//:yarn` by default, or whatever name you give to a `yarn_repositories` rule.
 
 > See examples/toolchain for example of using the toolchain.
 
